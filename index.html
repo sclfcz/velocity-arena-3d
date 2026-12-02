@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velocity Arena 3D</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Start Menu -->
+    <div id="startMenu" class="menu">
+        <div class="menu-content">
+            <h1>VELOCITY ARENA 3D</h1>
+            <p class="subtitle">Survive the waves. Become a legend.</p>
+            <button id="startButton" class="btn btn-primary">START GAME</button>
+            <button id="instructionsButton" class="btn btn-secondary">INSTRUCTIONS</button>
+            <div class="version">v1.0 | Three.js FPS</div>
+        </div>
+    </div>
+
+    <!-- Instructions Screen -->
+    <div id="instructionsMenu" class="menu" style="display: none;">
+        <div class="menu-content">
+            <h2>INSTRUCTIONS</h2>
+            <div class="instructions-grid">
+                <div class="instruction-section">
+                    <h3>MOVEMENT</h3>
+                    <ul>
+                        <li><strong>W A S D</strong> - Move</li>
+                        <li><strong>SHIFT</strong> - Sprint</li>
+                        <li><strong>SPACE</strong> - Jump</li>
+                        <li><strong>MOUSE</strong> - Look Around</li>
+                    </ul>
+                </div>
+                <div class="instruction-section">
+                    <h3>COMBAT</h3>
+                    <ul>
+                        <li><strong>LEFT CLICK</strong> - Shoot</li>
+                        <li><strong>R</strong> - Reload</li>
+                        <li><strong>ESC</strong> - Pause</li>
+                    </ul>
+                </div>
+                <div class="instruction-section">
+                    <h3>ENEMIES</h3>
+                    <ul>
+                        <li><strong>Basic</strong> - 50 HP, Slow</li>
+                        <li><strong>Fast</strong> - 30 HP, Quick</li>
+                        <li><strong>Tank</strong> - 150 HP, Strong</li>
+                    </ul>
+                </div>
+                <div class="instruction-section">
+                    <h3>OBJECTIVE</h3>
+                    <ul>
+                        <li>Clear all enemies per level</li>
+                        <li>Complete 3 levels to win</li>
+                        <li>3 lives per game</li>
+                        <li>Get high score!</li>
+                    </ul>
+                </div>
+            </div>
+            <button id="backButton" class="btn btn-secondary">BACK</button>
+        </div>
+    </div>
+
+    <!-- Pause Menu -->
+    <div id="pauseMenu" class="menu" style="display: none;">
+        <div class="menu-content">
+            <h2>PAUSED</h2>
+            <button id="resumeButton" class="btn btn-primary">RESUME</button>
+            <button id="restartButton" class="btn btn-secondary">RESTART</button>
+            <button id="quitButton" class="btn btn-secondary">QUIT TO MENU</button>
+        </div>
+    </div>
+
+    <!-- Game Over Menu -->
+    <div id="gameOverMenu" class="menu" style="display: none;">
+        <div class="menu-content">
+            <h2 id="gameOverTitle">GAME OVER</h2>
+            <div class="stats-display">
+                <div class="stat-item">
+                    <span class="stat-label">FINAL SCORE</span>
+                    <span class="stat-value" id="finalScore">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">LEVEL REACHED</span>
+                    <span class="stat-value" id="levelReached">1</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">ENEMIES KILLED</span>
+                    <span class="stat-value" id="enemiesKilled">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">ACCURACY</span>
+                    <span class="stat-value" id="accuracy">0%</span>
+                </div>
+            </div>
+            <button id="retryButton" class="btn btn-primary">TRY AGAIN</button>
+            <button id="menuButton" class="btn btn-secondary">MAIN MENU</button>
+        </div>
+    </div>
+
+    <!-- Level Complete Screen -->
+    <div id="levelCompleteMenu" class="menu" style="display: none;">
+        <div class="menu-content">
+            <h2>LEVEL COMPLETE!</h2>
+            <div class="stats-display">
+                <div class="stat-item">
+                    <span class="stat-label">SCORE</span>
+                    <span class="stat-value" id="levelScore">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">TIME BONUS</span>
+                    <span class="stat-value" id="timeBonus">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">ACCURACY BONUS</span>
+                    <span class="stat-value" id="accuracyBonus">0</span>
+                </div>
+            </div>
+            <button id="nextLevelButton" class="btn btn-primary">NEXT LEVEL</button>
+        </div>
+    </div>
+
+    <!-- HUD -->
+    <div id="hud" style="display: none;">
+        <!-- Top Left: Health and Lives -->
+        <div class="hud-top-left">
+            <div class="health-container">
+                <div class="health-label">HEALTH</div>
+                <div class="health-bar-container">
+                    <div id="healthBar" class="health-bar"></div>
+                </div>
+                <div id="healthText" class="health-text">100</div>
+            </div>
+            <div class="lives-container">
+                <span class="lives-label">LIVES:</span>
+                <span id="livesText" class="lives-text">3</span>
+            </div>
+        </div>
+
+        <!-- Top Right: Score and Level -->
+        <div class="hud-top-right">
+            <div class="score-container">
+                <div class="score-label">SCORE</div>
+                <div id="scoreText" class="score-value">0</div>
+            </div>
+            <div class="level-container">
+                <div class="level-label">LEVEL</div>
+                <div id="levelText" class="level-value">1</div>
+            </div>
+            <div class="enemies-container">
+                <div class="enemies-label">ENEMIES</div>
+                <div id="enemiesText" class="enemies-value">0</div>
+            </div>
+        </div>
+
+        <!-- Bottom Right: Ammo -->
+        <div class="hud-bottom-right">
+            <div class="ammo-container">
+                <div id="currentAmmo" class="ammo-current">30</div>
+                <div class="ammo-separator">/</div>
+                <div id="reserveAmmo" class="ammo-reserve">90</div>
+            </div>
+            <div id="reloadText" class="reload-text" style="display: none;">RELOADING...</div>
+        </div>
+
+        <!-- Center: Crosshair -->
+        <div class="crosshair">
+            <div class="crosshair-dot"></div>
+            <div class="crosshair-line crosshair-top"></div>
+            <div class="crosshair-line crosshair-bottom"></div>
+            <div class="crosshair-line crosshair-left"></div>
+            <div class="crosshair-line crosshair-right"></div>
+        </div>
+
+        <!-- Hit Marker -->
+        <div id="hitMarker" class="hit-marker" style="display: none;">
+            <div class="hit-marker-line hit-marker-line1"></div>
+            <div class="hit-marker-line hit-marker-line2"></div>
+            <div class="hit-marker-line hit-marker-line3"></div>
+            <div class="hit-marker-line hit-marker-line4"></div>
+        </div>
+
+        <!-- Damage Overlay -->
+        <div id="damageOverlay" class="damage-overlay"></div>
+    </div>
+
+    <!-- Game Canvas -->
+    <div id="gameContainer"></div>
+
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Game Scripts -->
+    <script src="audio.js"></script>
+    <script src="weapon.js"></script>
+    <script src="enemy.js"></script>
+    <script src="player.js"></script>
+    <script src="level.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

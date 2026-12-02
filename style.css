@@ -1,0 +1,481 @@
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', 'Helvetica', sans-serif;
+    overflow: hidden;
+    background: #000;
+    color: #fff;
+}
+
+/* Game Container */
+#gameContainer {
+    width: 100vw;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+canvas {
+    display: block;
+    cursor: none;
+}
+
+/* Menu Styles */
+.menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.menu-content {
+    text-align: center;
+    padding: 40px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid #00ff88;
+    border-radius: 10px;
+    box-shadow: 0 0 30px rgba(0, 255, 136, 0.3);
+    max-width: 800px;
+}
+
+.menu h1 {
+    font-size: 72px;
+    margin-bottom: 10px;
+    color: #00ff88;
+    text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+    letter-spacing: 8px;
+}
+
+.menu h2 {
+    font-size: 48px;
+    margin-bottom: 30px;
+    color: #00ff88;
+    text-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
+}
+
+.subtitle {
+    font-size: 18px;
+    color: #aaa;
+    margin-bottom: 40px;
+    letter-spacing: 2px;
+}
+
+.version {
+    margin-top: 30px;
+    font-size: 12px;
+    color: #666;
+}
+
+/* Buttons */
+.btn {
+    padding: 15px 40px;
+    margin: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.btn-primary {
+    background: #00ff88;
+    color: #000;
+    border: 2px solid #00ff88;
+}
+
+.btn-primary:hover {
+    background: transparent;
+    color: #00ff88;
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: #00ff88;
+    border: 2px solid #00ff88;
+}
+
+.btn-secondary:hover {
+    background: #00ff88;
+    color: #000;
+}
+
+/* Instructions */
+.instructions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    margin: 30px 0;
+    text-align: left;
+}
+
+.instruction-section {
+    background: rgba(0, 255, 136, 0.05);
+    padding: 20px;
+    border-radius: 5px;
+    border: 1px solid rgba(0, 255, 136, 0.2);
+}
+
+.instruction-section h3 {
+    color: #00ff88;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.instruction-section ul {
+    list-style: none;
+}
+
+.instruction-section li {
+    margin: 8px 0;
+    color: #ccc;
+    font-size: 14px;
+}
+
+.instruction-section strong {
+    color: #00ff88;
+    font-weight: bold;
+}
+
+/* Stats Display */
+.stats-display {
+    margin: 30px 0;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    margin: 10px 0;
+    background: rgba(0, 255, 136, 0.05);
+    border-radius: 5px;
+    border: 1px solid rgba(0, 255, 136, 0.2);
+}
+
+.stat-label {
+    font-size: 16px;
+    color: #aaa;
+    letter-spacing: 1px;
+}
+
+.stat-value {
+    font-size: 24px;
+    color: #00ff88;
+    font-weight: bold;
+}
+
+/* HUD Styles */
+#hud {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+}
+
+/* Top Left: Health and Lives */
+.hud-top-left {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+}
+
+.health-container {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 15px;
+    border-radius: 5px;
+    border: 2px solid rgba(0, 255, 136, 0.5);
+    margin-bottom: 10px;
+}
+
+.health-label {
+    font-size: 12px;
+    color: #00ff88;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.health-bar-container {
+    width: 200px;
+    height: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid #00ff88;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 5px;
+}
+
+.health-bar {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #00ff88 0%, #00cc66 100%);
+    transition: width 0.3s, background 0.3s;
+}
+
+.health-bar.low {
+    background: linear-gradient(90deg, #ff4444 0%, #cc0000 100%);
+}
+
+.health-bar.medium {
+    background: linear-gradient(90deg, #ffaa00 0%, #ff8800 100%);
+}
+
+.health-text {
+    font-size: 18px;
+    color: #00ff88;
+    font-weight: bold;
+    text-align: right;
+}
+
+.lives-container {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 10px 15px;
+    border-radius: 5px;
+    border: 2px solid rgba(0, 255, 136, 0.5);
+}
+
+.lives-label {
+    font-size: 12px;
+    color: #00ff88;
+    letter-spacing: 2px;
+    margin-right: 10px;
+}
+
+.lives-text {
+    font-size: 24px;
+    color: #00ff88;
+    font-weight: bold;
+}
+
+/* Top Right: Score and Level */
+.hud-top-right {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    text-align: right;
+}
+
+.score-container,
+.level-container,
+.enemies-container {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 15px;
+    border-radius: 5px;
+    border: 2px solid rgba(0, 255, 136, 0.5);
+    margin-bottom: 10px;
+    min-width: 150px;
+}
+
+.score-label,
+.level-label,
+.enemies-label {
+    font-size: 12px;
+    color: #00ff88;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.score-value,
+.level-value,
+.enemies-value {
+    font-size: 32px;
+    color: #00ff88;
+    font-weight: bold;
+}
+
+/* Bottom Right: Ammo */
+.hud-bottom-right {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+}
+
+.ammo-container {
+    display: flex;
+    align-items: baseline;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 20px;
+    border-radius: 5px;
+    border: 2px solid rgba(0, 255, 136, 0.5);
+}
+
+.ammo-current {
+    font-size: 48px;
+    color: #00ff88;
+    font-weight: bold;
+}
+
+.ammo-separator {
+    font-size: 32px;
+    color: #666;
+    margin: 0 10px;
+}
+
+.ammo-reserve {
+    font-size: 32px;
+    color: #00ff88;
+}
+
+.reload-text {
+    margin-top: 10px;
+    font-size: 18px;
+    color: #ffaa00;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-align: center;
+    animation: blink 0.5s infinite;
+}
+
+@keyframes blink {
+    0%, 50%, 100% { opacity: 1; }
+    25%, 75% { opacity: 0.3; }
+}
+
+/* Crosshair */
+.crosshair {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.crosshair-dot {
+    width: 4px;
+    height: 4px;
+    background: #00ff88;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.crosshair-line {
+    background: #00ff88;
+    position: absolute;
+}
+
+.crosshair-top {
+    width: 2px;
+    height: 10px;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.crosshair-bottom {
+    width: 2px;
+    height: 10px;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.crosshair-left {
+    width: 10px;
+    height: 2px;
+    left: -15px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.crosshair-right {
+    width: 10px;
+    height: 2px;
+    right: -15px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Hit Marker */
+.hit-marker {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30px;
+    height: 30px;
+}
+
+.hit-marker-line {
+    position: absolute;
+    width: 12px;
+    height: 2px;
+    background: #ff4444;
+}
+
+.hit-marker-line1 {
+    top: 3px;
+    left: 3px;
+    transform: rotate(45deg);
+}
+
+.hit-marker-line2 {
+    top: 3px;
+    right: 3px;
+    transform: rotate(-45deg);
+}
+
+.hit-marker-line3 {
+    bottom: 3px;
+    left: 3px;
+    transform: rotate(-45deg);
+}
+
+.hit-marker-line4 {
+    bottom: 3px;
+    right: 3px;
+    transform: rotate(45deg);
+}
+
+/* Damage Overlay */
+.damage-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, transparent 0%, rgba(255, 0, 0, 0) 40%, rgba(255, 0, 0, 0.5) 100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+}
+
+.damage-overlay.active {
+    opacity: 1;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .menu h1 {
+        font-size: 48px;
+    }
+
+    .instructions-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hud-top-left,
+    .hud-top-right,
+    .hud-bottom-right {
+        transform: scale(0.8);
+    }
+}
